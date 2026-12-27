@@ -88,3 +88,35 @@ q.addEventListener('input',search);
 nav.addEventListener('click',function(){q.value='';reset();setTimeout(old)});
 })();
  </script>
+<style>
+.nav a[href="#jacket"],.nav a[href="#all"],.nav a[href="#info"]{order:2;width:calc(33.33% - 3px)!important;height:54px!important}
+.nav a[href="#all"],.nav a[href="#info"]{order:3}
+</style>
+<section id="jacket" style="display:none">
+<p>এই বিভাগে এখনো পণ্য যোগ করা হয়নি।</p>
+</section>
+<script>
+(function(){
+var s=document.getElementById('jacket'),main=document.querySelector('main'),nav=document.querySelector('.nav'),q=document.querySelector('.q');
+main.appendChild(s);
+var link=document.createElement('a');link.href='#jacket';link.textContent='জ্যাকেট';nav.appendChild(link);
+s.querySelectorAll('.b').forEach(function(a){a.href='https://wa.me/8801408192385?text='+encodeURIComponent('আমি '+a.dataset.n+' অর্ডার করতে চাই।\nনাম:\nঠিকানা:\nসাইজ:')});
+var others=['home','three','shirt','pant','info'];
+function hideOthers(){others.forEach(function(i){document.getElementById(i).style.display='none'})}
+function fix(){
+var v=q.value.toLowerCase().replace(/[\s\-]/g,'');
+if(!v){
+var h=location.hash.slice(1),all=others.indexOf(h)<0&&h!='jacket';
+if(h=='jacket'){hideOthers();document.querySelectorAll('header a').forEach(function(a){a.className=a==link?'on':''})}
+else link.className='';
+s.style.display=h=='jacket'||(all&&s.querySelector('.c'))?'block':'none';return}
+var none=document.querySelector('.none');
+if(['jacket','jaket','jacet','জ্যাকেট','জেকেট'].indexOf(v)>-1){hideOthers();s.querySelectorAll('.c').forEach(function(c){c.style.display=''});s.style.display='block';none.style.display='none';return}
+var found=false;s.querySelectorAll('.c').forEach(function(c){var ok=c.textContent.toLowerCase().replace(/[\s\-]/g,'').indexOf(v)>-1;c.style.display=ok?'':'none';if(ok)found=true});
+s.style.display=found?'block':'none';if(found)none.style.display='none'}
+addEventListener('hashchange',fix);
+q.addEventListener('input',fix);
+nav.addEventListener('click',function(){setTimeout(fix)});
+fix();
+})();
+</script>
