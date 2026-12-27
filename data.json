@@ -34,10 +34,10 @@
    "name": "Sweep Shirt",
    "cat": "টি-শার্ট",
    "price": 650,
-   "old": 0,
-   "sizes": "",
+   "old": 700,
+   "sizes": "M, L ,XL",
    "colors": "বাদামি, সবুজ, মেরুন",
-   "note": "",
+   "note": "Available ✅",
    "stock": true,
    "images": [
     "sweat-brown.jpg",
