@@ -1,0 +1,6 @@
+{"shop":{"name":"বিশ্বাস ক্লথ স্টোর","address":"রেমী সুপার মার্কেট, দৌলতপুর থানা বাজার, দৌলতপুর, কুষ্টিয়া","phone":"01408-192385","inside":120,"outside":210},
+"categories":[{"name":"টি-শার্ট","words":"tshirt t-shirt গেঞ্জি genji sweat"},{"name":"থ্রি-পিস","words":"3piece threepiece 3pis থ্রিপিস"},{"name":"শার্ট","words":"shirt shart সার্ট"},{"name":"প্যান্ট","words":"pant jeans jins পেন্ট জিন্স"},{"name":"জ্যাকেট","words":"jacket jaket জেকেট"}],
+"products":[
+{"id":1,"name":"Sweat Shirt","cat":"টি-শার্ট","price":650,"old":0,"sizes":"","colors":"বাদামি, সবুজ, মেরুন","note":"","stock":true,"images":["sweat-brown.jpg","sweat-green.jpg","sweat-red.jpg"]},
+{"id":2,"name":"Jeans Pant","cat":"প্যান্ট","price":950,"old":0,"sizes":"২৮ থেকে ৩৭","colors":"","note":"","stock":true,"images":["pant1.jpg","pant2.jpg","pant3.jpg","pant4.jpg"]},
+{"id":3,"name":"জ্যাকেট","cat":"জ্যাকেট","price":1850,"old":2250,"sizes":"XL, XXL","colors":"৪টি রং","note":"","stock":true,"images":["jacket1.jpg","jacket2.jpg"]}]}
