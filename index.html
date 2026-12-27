@@ -48,3 +48,18 @@ nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:8px;scrollba
 nav button{flex:none;border-radius:22px;padding:8px 14px;border-width:1px}
 main>.c{border-radius:16px}.c .b{background:#4b2a63;border-radius:10px}
 </style>
+<!-- ক্যাটাগরির নিচের ফোঁটা -->
+<style>#nd{grid-column:1/-1;margin:10px 0 0}#nd[hidden]{display:none}#nd i{background:#ffffff59}#nd i.on{background:#fff}</style>
+<script>
+(function(){
+const nav=document.querySelector('nav'),d=document.createElement('div');
+d.id='nd';d.className='d';nav.after(d);
+function dots(){
+const max=nav.scrollWidth-nav.clientWidth;d.hidden=max<=1;if(d.hidden)return;
+const n=Math.max(2,Math.ceil(nav.scrollWidth/nav.clientWidth)),on=Math.round(nav.scrollLeft/max*(n-1));
+d.innerHTML=Array.from({length:n},(x,i)=>`<i class="${i==on?'on':''}"></i>`).join('');
+}
+nav.addEventListener('scroll',dots);addEventListener('resize',dots);
+new MutationObserver(dots).observe(nav,{childList:true});
+})();
+</script>
