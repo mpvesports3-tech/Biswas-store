@@ -3,14 +3,17 @@
 <header><div id="top"><h1></h1><p id="addr"></p><input id="q" type="search" placeholder="🔍 কী খুঁজছেন?" aria-label="পণ্য খুঁজুন"><nav></nav></div></header><main></main>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),norm=s=>s.toLowerCase().replace(/[\s-]/g,'');
-let D,tab='all';
+let D,tab='all',me={};
+try{me=JSON.parse(localStorage.getItem('bs_me'))||{}}catch(e){}
 function draw(){
  const s=D.shop,v=norm($('#q').value);
- $('nav').innerHTML=[['all','হোম'],...D.categories.map(c=>[c.name,c.name]),['info','ডেলিভারি ও ঠিকানা']].map(([k,n])=>`<button data-k="${esc(k)}" class="${k==tab?'on':''}">${esc(n)}</button>`).join('');
+ $('nav').innerHTML=[['all','হোম'],...D.categories.map(c=>[c.name,c.name]),['info','ডেলিভারি ও ঠিকানা'],['me','আমার প্রোফাইল']].map(([k,n])=>`<button data-k="${esc(k)}" class="${k==tab?'on':''}">${esc(n)}</button>`).join('');
+ if(tab=='me'&&!v){$('main').innerHTML=`<div class="c"><h2>আমার প্রোফাইল</h2><p>একবার লিখে রাখুন, অর্ডারে নিজে থেকে বসবে।</p>${[['name','নাম'],['mobile','মোবাইল নম্বর'],['addr','ঠিকানা']].map(([k,n])=>`<label>${n}<input id="m_${k}" value="${esc(me[k])}" style="border:1px solid #bbb"></label>`).join('')}<button id="mesave" class="b" style="width:100%;border:0;font:inherit">সেভ করুন</button><p id="mem"></p></div>`;
+ $('#mesave').onclick=()=>{me={name:$('#m_name').value.trim(),mobile:$('#m_mobile').value.trim(),addr:$('#m_addr').value.trim()};try{localStorage.setItem('bs_me',JSON.stringify(me));$('#mem').textContent='সেভ হয়েছে ✓'}catch(e){$('#mem').textContent='এই ফোনে সেভ করা গেল না।'}};return}
  if(tab=='info'&&!v){$('main').innerHTML=`<div class="c"><h2>ডেলিভারি চার্জ</h2><p>কুষ্টিয়ায় ৳${esc(s.inside)}<br>কুষ্টিয়ার বাইরে ৳${esc(s.outside)}</p><h2>ঠিকানা</h2><p>${esc(s.address)}</p><h2>হোয়াটসঅ্যাপ</h2><p>${esc(s.phone)}</p></div>`;return}
  const wa='https://wa.me/88'+s.phone.replace(/\D/g,'').replace(/^88/,'');
  const list=D.products.filter(p=>{const c=D.categories.find(c=>c.name==p.cat);return v?norm([p.name,p.cat,p.colors,p.note,c?.words].join(' ')).includes(v):tab=='all'||p.cat==tab});
- $('main').innerHTML=list.map(p=>`<div class="c"><div class="g">${p.images.map(i=>`<img loading="lazy" src="${esc(i)}" alt="${esc(p.name)}">`).join('')}</div><h2>${esc(p.name)}</h2><p>${p.old>p.price?`<s>৳ ${esc(p.old)}</s> <b style="color:#c62828">৳ ${esc(p.price)} (${Math.round((1-p.price/p.old)*100)}% ছাড়)</b>`:`<b>৳ ${esc(p.price)}</b>`}</p>${p.sizes?`<p>সাইজ: ${esc(p.sizes)}</p>`:''}${p.colors?`<p>রং: ${esc(p.colors)}</p>`:''}${p.note?`<p>${esc(p.note)}</p>`:''}${p.stock?`<a class="b" href="${wa}?text=${encodeURIComponent(`আমি ${p.name} (${p.price} টাকা) অর্ডার করতে চাই।\nনাম:\nঠিকানা:\nসাইজ:\nরং:`)}">অর্ডার করুন</a>`:'<p><b>স্টক শেষ</b></p>'}</div>`).join('')||`<p>${v?'এই নামে কোনো পণ্য পাওয়া যায়নি।':'এই বিভাগে এখনো পণ্য যোগ করা হয়নি।'}</p>`;
+ $('main').innerHTML=list.map(p=>`<div class="c"><div class="g">${p.images.map(i=>`<img loading="lazy" src="${esc(i)}" alt="${esc(p.name)}">`).join('')}</div><h2>${esc(p.name)}</h2><p>${p.old>p.price?`<s>৳ ${esc(p.old)}</s> <b style="color:#c62828">৳ ${esc(p.price)} (${Math.round((1-p.price/p.old)*100)}% ছাড়)</b>`:`<b>৳ ${esc(p.price)}</b>`}</p>${p.sizes?`<p>সাইজ: ${esc(p.sizes)}</p>`:''}${p.colors?`<p>রং: ${esc(p.colors)}</p>`:''}${p.note?`<p>${esc(p.note)}</p>`:''}${p.stock?`<a class="b" href="${wa}?text=${encodeURIComponent(`আমি ${p.name} (${p.price} টাকা) অর্ডার করতে চাই।\nনাম: ${me.name||''}\nমোবাইল: ${me.mobile||''}\nঠিকানা: ${me.addr||''}\nসাইজ:\nরং:`)}">অর্ডার করুন</a>`:'<p><b>স্টক শেষ</b></p>'}</div>`).join('')||`<p>${v?'এই নামে কোনো পণ্য পাওয়া যায়নি।':'এই বিভাগে এখনো পণ্য যোগ করা হয়নি।'}</p>`;
 }
 $('nav').onclick=e=>{if(e.target.dataset.k){tab=e.target.dataset.k;$('#q').value='';draw()}};
 $('#q').oninput=draw;
