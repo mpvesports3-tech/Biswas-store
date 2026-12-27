@@ -57,3 +57,34 @@ document.querySelectorAll('header a').forEach(function(a){a.className=a.getAttri
 onhashchange=function(){show();scrollTo(0,0)};show();
 })();
 </script>
+<style>
+.q{width:100%;max-width:480px;box-sizing:border-box;padding:10px 14px;margin:0 0 8px;border:0;border-radius:8px;font:inherit;background:#fff;color:#222}
+.nav{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:480px;margin:auto}
+.nav a{order:1;width:calc(25% - 3px)!important;margin:0!important;padding:4px 1px!important;height:54px!important;font-size:.75em!important}
+.nav a[href="#all"],.nav a[href="#info"]{order:2;width:calc(50% - 2px)!important;height:38px!important}
+.none{display:none;text-align:center}
+</style>
+<script>
+(function(){
+var head=document.querySelector('header'),nav=document.createElement('div');nav.className='nav';
+head.querySelectorAll('a').forEach(function(a){nav.appendChild(a)});
+var q=document.createElement('input');q.className='q';q.type='search';q.placeholder='🔍 কী খুঁজছেন? যেমন: প্যান্ট, shirt';q.setAttribute('aria-label','পণ্য খুঁজুন');
+head.append(q,nav);
+var main=document.querySelector('main'),none=document.createElement('p');none.className='none';none.textContent='এই নামে কোনো পণ্য পাওয়া যায়নি।';main.prepend(none);
+var ids=['home','three','shirt','pant'],old=onhashchange;
+var words={home:['tshirt','teeshirt','tshart','tshat','টিশার্ট','গেঞ্জি','genji'],three:['3piece','3pis','3pc','3pich','threepiece','threepis','3পিস','থ্রিপিস'],shirt:['shirt','shart','shat','sart','শার্ট','সার্ট'],pant:['pant','pants','pent','jeans','jins','প্যান্ট','পেন্ট','জিন্স']};
+function norm(s){return s.toLowerCase().replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)}).replace(/[\s\-]/g,'')}
+function reset(){none.style.display='none';document.querySelectorAll('main .c').forEach(function(c){c.style.display=''})}
+function search(){
+var v=norm(q.value);reset();if(!v){old();return}
+var cat=ids.filter(function(i){return words[i].indexOf(v)>-1})[0],hit={};
+if(!cat){document.querySelectorAll(ids.map(function(i){return '#'+i+' .c'}).join()).forEach(function(c){
+var ok=norm(c.textContent).indexOf(v)>-1;c.style.display=ok?'':'none';if(ok)hit[c.closest('section').id]=1});
+if(!Object.keys(hit).length){cat=ids.filter(function(i){return v.length>2&&words[i].some(function(w){return w.indexOf(v)==0})})[0];if(cat)reset()}}
+if(cat)hit[cat]=1;
+ids.concat('info').forEach(function(i){document.getElementById(i).style.display=hit[i]?'block':'none'});
+none.style.display=Object.keys(hit).length?'none':'block'}
+q.addEventListener('input',search);
+nav.addEventListener('click',function(){q.value='';reset();setTimeout(old)});
+})();
+ </script>
