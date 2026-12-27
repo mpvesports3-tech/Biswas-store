@@ -39,3 +39,21 @@ onhashchange=tab;tab();
 </script>
 </main>
 <script>document.querySelectorAll('.b').forEach(function(a){a.href='https://wa.me/8801408192385?text='+encodeURIComponent('আমি '+a.dataset.n+' অর্ডার করতে চাই।\nনাম:\nঠিকানা:\nসাইজ:')})</script>
+<style>
+header a{display:inline-flex!important;flex-direction:column;justify-content:center;height:56px;box-sizing:border-box;width:31%!important;margin:2px!important;padding:6px 2px!important;font-size:.9em;line-height:1.3}
+header a::after{font-size:.75em!important}
+header a[href="#all"]::after{content:none!important}
+header a.on{background:#fff;color:#4b2a63}
+</style>
+<script>
+(function(){
+var ids=['home','three','shirt','pant'],t=document.querySelector('header a');
+t.setAttribute('href','#home');
+var h=document.createElement('a');h.href='#all';h.textContent='হোম';t.before(h,' ');
+function show(){var v=location.hash.slice(1);if(ids.concat('info').indexOf(v)<0)v='all';
+ids.concat('info').forEach(function(i){var s=document.getElementById(i);
+s.style.display=(v==i||(v=='all'&&i!='info'&&s.querySelector('.c')))?'block':'none'});
+document.querySelectorAll('header a').forEach(function(a){a.className=a.getAttribute('href')=='#'+v?'on':''});}
+onhashchange=function(){show();scrollTo(0,0)};show();
+})();
+</script>
