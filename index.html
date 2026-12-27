@@ -39,3 +39,12 @@ z.querySelector('button').onclick=()=>history.back();
 addEventListener('popstate',()=>{z.hidden=true;document.body.style.overflow=''});
 })();
 </script>
+<!-- নতুন ডিজাইন -->
+<style>
+header{padding:14px;text-align:left}#top{display:grid;grid-template-columns:1fr auto;column-gap:8px}
+h1{grid-column:1;grid-row:1;font-size:24px}#addr{grid-column:1;grid-row:2;font-size:13px;margin:0}
+#pf{grid-column:2;grid-row:1/3;margin:0;align-self:center}#q,nav{grid-column:1/-1}#q{margin:10px 0;border-radius:12px}
+nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:8px;scrollbar-width:none}
+nav button{flex:none;border-radius:22px;padding:8px 14px;border-width:1px}
+main>.c{border-radius:16px}.c .b{background:#4b2a63;border-radius:10px}
+</style>
