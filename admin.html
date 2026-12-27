@@ -1,0 +1,42 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>অ্যাডমিন প্যানেল</title>
+<style>body{font:17px/1.5 sans-serif;max-width:520px;margin:auto;padding:14px;background:#f7f4f8;color:#241b2e}input,select,textarea,button{width:100%;box-sizing:border-box;font:inherit;padding:10px;margin:4px 0;border:1px solid #bbb;border-radius:8px}button{background:#4b2a63;color:#fff;border:0}section{background:#fff;padding:12px;border-radius:12px;margin:12px 0}img{width:70px;height:70px;object-fit:cover;margin:2px}.del{background:#b3261e}#msg{position:sticky;top:0;background:#fff3c4;text-align:center}</style>
+<h2>অ্যাডমিন প্যানেল</h2><p id="msg"></p>
+<section id="login"><input id="tok" type="password" placeholder="GitHub token"><button id="go">লগইন</button></section>
+<div id="app" hidden>
+<section><h3 id="ft">নতুন পণ্য</h3><input id="name" placeholder="পণ্যের নাম"><select id="cat"></select><input id="price" type="number" placeholder="দাম"><input id="old" type="number" placeholder="আগের দাম (ছাড় দিলে)"><input id="sizes" placeholder="সাইজ"><input id="colors" placeholder="রং"><textarea id="note" placeholder="বিবরণ"></textarea><label><input id="stock" type="checkbox" checked style="width:auto"> স্টকে আছে</label><div id="imgs"></div><label>ছবি যোগ করুন<input id="files" type="file" accept="image/*" multiple></label><button id="save">সেভ করুন</button><button id="cancel">বাতিল / ফর্ম খালি</button></section>
+<section><h3>সব পণ্য</h3><div id="list"></div></section>
+<section><h3>বিভাগ</h3><div id="cats"></div><input id="nc" placeholder="নতুন বিভাগের নাম"><button id="addc">বিভাগ যোগ</button></section>
+<section><h3>দোকানের তথ্য</h3><label>নাম<input id="s_name"></label><label>ঠিকানা<input id="s_address"></label><label>WhatsApp নম্বর<input id="s_phone"></label><label>কুষ্টিয়ায় ডেলিভারি<input id="s_inside" type="number"></label><label>বাইরে ডেলিভারি<input id="s_outside" type="number"></label><button id="shop">তথ্য সেভ</button></section>
+<button id="out" class="del">লগআউট</button></div>
+<script>
+const API='https://api.github.com/repos/mpvesports3-tech/Biswas-store/contents/';
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let token='',D,sha,edit=null,imgs=[],busy=false;
+try{token=localStorage.getItem('bs_token')||''}catch(e){}
+const say=t=>$('msg').textContent=t;
+async function gh(path,opt={}){const r=await fetch(API+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});if(!r.ok)throw Error(r.status==401?'টোকেন ভুল বা মেয়াদ শেষ':r.status==409?'ডেটা অন্য জায়গায় বদলেছে, পেজ রিফ্রেশ করুন':'সমস্যা হয়েছে ('+r.status+')');return r.json()}
+const b64=s=>{let o='';new TextEncoder().encode(s).forEach(b=>o+=String.fromCharCode(b));return btoa(o)};
+async function load(){const f=await gh('data.json');sha=f.sha;D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g,'')),c=>c.charCodeAt(0))));$('login').hidden=true;$('app').hidden=false;for(const k in D.shop)$('s_'+k).value=D.shop[k];clear();render()}
+async function run(fn){if(busy)return;busy=true;say('অপেক্ষা করুন...');const back=D&&JSON.stringify(D);try{await fn();say('হয়ে গেছে ✓ সাইটে আসতে ১-২ মিনিট লাগতে পারে')}catch(e){if(back){D=JSON.parse(back);render()}say(e.message)}busy=false}
+async function commit(){const r=await gh('data.json',{method:'PUT',body:JSON.stringify({message:'update shop',content:b64(JSON.stringify(D,null,1)),sha})});sha=r.content.sha;render()}
+function render(){const c=$('cat').value;$('cat').innerHTML=D.categories.map(x=>`<option>${esc(x.name)}</option>`).join('');if(c)$('cat').value=c;
+$('list').innerHTML=D.products.map(p=>`<p><img src="${esc(p.images[0]||'')}" alt=""> <b>${esc(p.name)}</b> ৳${esc(p.price)}${p.stock?'':' (স্টক শেষ)'}<button data-e="${p.id}">এডিট</button><button class="del" data-d="${p.id}">মুছুন</button></p>`).join('');
+$('cats').innerHTML=D.categories.map((x,i)=>`<p>${esc(x.name)}<button class="del" data-c="${i}">মুছুন</button></p>`).join('')}
+function thumbs(){$('imgs').innerHTML=imgs.map((s,i)=>`<img src="${esc(s)}" alt="ছবি" data-i="${i}">`).join('')+(imgs.length?'<small><br>ছবি সরাতে ছবিতে চাপ দিন</small>':'')}
+function clear(){edit=null;imgs=[];['name','price','old','sizes','colors','note','files'].forEach(i=>$(i).value='');$('stock').checked=true;$('ft').textContent='নতুন পণ্য';thumbs()}
+async function upload(file){const bm=await createImageBitmap(file),k=Math.min(1,1000/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=bm.width*k;c.height=bm.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);const path='images/'+Date.now()+'-'+Math.floor(Math.random()*1e6)+'.jpg';await gh(path,{method:'PUT',body:JSON.stringify({message:'add photo',content:c.toDataURL('image/jpeg',.82).split(',')[1]})});return path}
+$('go').onclick=()=>run(async()=>{token=$('tok').value.trim()||token;await load();try{localStorage.setItem('bs_token',token)}catch(e){}});
+$('out').onclick=()=>{try{localStorage.removeItem('bs_token')}catch(e){}location.reload()};
+$('cancel').onclick=clear;
+$('imgs').onclick=e=>{if(e.target.dataset.i){imgs.splice(+e.target.dataset.i,1);thumbs()}};
+$('save').onclick=()=>run(async()=>{const name=$('name').value.trim(),price=+$('price').value,files=[...$('files').files];if(!name||!(price>0)||!$('cat').value||!(imgs.length+files.length))throw Error('নাম, বিভাগ, দাম আর অন্তত একটা ছবি দিন');
+const added=[];for(const f of files)added.push(await upload(f));
+const p={id:edit||Date.now(),name,cat:$('cat').value,price,old:+$('old').value,sizes:$('sizes').value,colors:$('colors').value,note:$('note').value,stock:$('stock').checked,images:[...imgs,...added]};
+const i=D.products.findIndex(x=>x.id==p.id);i<0?D.products.unshift(p):D.products[i]=p;await commit();clear()});
+$('list').onclick=e=>{const {e:ed,d}=e.target.dataset;if(ed){const p=D.products.find(x=>x.id==ed);clear();edit=p.id;['name','cat','price','old','sizes','colors','note'].forEach(k=>$(k).value=p[k]||'');$('stock').checked=p.stock;imgs=[...p.images];thumbs();$('ft').textContent='পণ্য এডিট';scrollTo(0,0)}
+if(d&&confirm('পণ্যটি মুছবেন?'))run(async()=>{D.products=D.products.filter(x=>x.id!=d);await commit();if(edit==d)clear()})};
+$('addc').onclick=()=>run(async()=>{const n=$('nc').value.trim();if(!n||n=='all'||n=='info'||D.categories.some(c=>c.name==n))throw Error('নতুন একটা নাম দিন');D.categories.push({name:n,words:''});await commit();$('nc').value=''});
+$('cats').onclick=e=>{const i=e.target.dataset.c;if(i===undefined)return;const n=D.categories[i].name;if(D.products.some(p=>p.cat==n))return say('আগে এই বিভাগের পণ্য সরান');if(confirm('বিভাগটি মুছবেন?'))run(async()=>{D.categories.splice(i,1);await commit()})};
+$('shop').onclick=()=>run(async()=>{for(const k in D.shop)D.shop[k]=$('s_'+k).value;await commit()});
+if(token)run(load);
+</script>

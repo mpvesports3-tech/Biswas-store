@@ -1,133 +1,18 @@
 <!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>বিশ্বাস ক্লথ স্টোর</title>
-<style>body{margin:0;font:18px/1.6 sans-serif;background:#f7f4f8;color:#241b2e}header{background:#4b2a63;color:#fff;text-align:center;padding:20px}h1,h2{margin:0}header a{color:#fff;margin:0 8px}main{max-width:520px;margin:auto;padding:16px}.c{background:#fff;border-radius:14px;padding:14px;margin-bottom:16px}img{width:100%;border-radius:10px}.b{display:block;background:#12703f;color:#fff;text-align:center;padding:12px;border-radius:10px;text-decoration:none}#info,:target{display:block}#info{display:none}#info:target{display:block}#info:target~#home{display:none}header a{display:inline-block;width:44%;box-sizing:border-box;margin:4px;padding:12px 4px;border:2px solid #fff;border-radius:8px;text-decoration:none;vertical-align:top;font-weight:bold}
-header a:not([href="#info"])::after{content:"অনেক রঙে";display:block;font-size:.8em;font-weight:normal}
-header a[href="#info"]{width:91%}</style>
-<header><h1>বিশ্বাস ক্লথ স্টোর</h1><p> রেমী সুপার মার্কেট, দৌলতপুর থানা বাজার দৌলতপুর, কুষ্টিয়া   </p><a href="#">টি-শার্ট</a><a href="#three">থ্রি-পিস</a><a href="#shirt">শার্ট</a><a href="#pant">প্যান্ট</a><a href="#info">ডেলিভারি ও ঠিকানা</a></header>
-<main>
-<section id="info" class="c"><h2>ডেলিভারি চার্জ</h2><p>কুষ্টিয়ায় ৳১২০<br>কুষ্টিয়ার বাইরে ৳২১০</p><h2>ঠিকানা</h2><p>দৌলতপুর বাজার, দৌলতপুর, কুষ্টিয়া।</p><h2>হোয়াটসঅ্যাপ</h2><p>01408-192385</p></section>
-<section id="home">
-<div class="c">
-<div style="display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory">
-<img src="sweat-brown.jpg" alt="বাদামি" style="flex:0 0 85%;min-width:0;object-fit:cover;scroll-snap-align:start">
-<img src="sweat-green.jpg" alt="সবুজ" style="flex:0 0 85%;min-width:0;object-fit:cover;scroll-snap-align:start">
-<img src="sweat-red.jpg" alt="মেরুন" style="flex:0 0 85%;min-width:0;object-fit:cover;scroll-snap-align:start">
-</div>
-<h2>sweep shirt </h2><p>৳ ৬৫০<br>রং: বাদামি, সবুজ, মেরুন (পাশে টেনে দেখুন)</p>
-<a class="b" data-n="সুইপ শার্ট (৬৫০ টাকা), রং: ____">অর্ডার করুন</a>
-</div></section>
-<section id="three">
-<p>এই বিভাগে এখনো পণ্য যোগ করা হয়নি।</p>
-</section>
-<section id="shirt">
-<p>এই বিভাগে এখনো পণ্য যোগ করা হয়নি।</p>
-</section>
-<section id="pant">
-<p><div class="c">
-<div style="display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory">
-<img src="pant1.jpg" alt="Jeans Pant" style="flex:0 0 85%;min-width:0;object-fit:cover;scroll-snap-align:start">
-<img src="pant2.jpg" alt="Jeans Pant" style="flex:0 0 85%;min-width:0;object-fit:cover;scroll-snap-align:start">
-<img src="pant3.jpg" alt="Jeans Pant" style="flex:0 0 85%;min-width:0;object-fit:cover;scroll-snap-align:start">
-<img src="pant4.jpg" alt="Jeans Pant" style="flex:0 0 85%;min-width:0;object-fit:cover;scroll-snap-align:start">
-</div>
-<h2>Jeans Pant</h2><p>৳ 950<br>সাইজ: ২৮ থেকে ৩৭, সব পাওয়া যায়</p>
-<a class="b" data-n="Jeans Pant (১২৫০ টাকা)">অর্ডার করুন</a>
-</div>।</p>
-</section>
+<style>body{margin:0;font:18px/1.6 sans-serif;background:#f7f4f8;color:#241b2e}header{background:#4b2a63;color:#fff;text-align:center;padding:16px}h1,h2{margin:0}main,#top{max-width:520px;margin:auto}main{padding:16px}input{width:100%;box-sizing:border-box;padding:10px;border:0;border-radius:8px;font:inherit;margin:8px 0}nav{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}nav button{font:inherit;font-size:.85em;padding:10px;border:2px solid #fff;border-radius:8px;background:none;color:#fff}nav button.on{background:#fff;color:#4b2a63}.c{background:#fff;border-radius:14px;padding:14px;margin-bottom:16px}.g{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}.g img{flex:0 0 85%;min-width:0;border-radius:10px;scroll-snap-align:start;object-fit:cover}.g img:only-child{flex-basis:100%}.b{display:block;background:#12703f;color:#fff;text-align:center;padding:12px;border-radius:10px;text-decoration:none}p{margin:6px 0}</style>
+<header><div id="top"><h1></h1><p id="addr"></p><input id="q" type="search" placeholder="🔍 কী খুঁজছেন?" aria-label="পণ্য খুঁজুন"><nav></nav></div></header><main></main>
 <script>
-function tab(){var a=['home','three','shirt','pant','info'],h=location.hash.slice(1);if(a.indexOf(h)<0)h='home';a.forEach(function(i){document.getElementById(i).style.display=i==h?'block':'none'})}
-onhashchange=tab;tab();
-</script>
-</main>
-<script>document.querySelectorAll('.b').forEach(function(a){a.href='https://wa.me/8801408192385?text='+encodeURIComponent('আমি '+a.dataset.n+' অর্ডার করতে চাই।\nনাম:\nঠিকানা:\nসাইজ:')})</script>
-<style>
-header a{display:inline-flex!important;flex-direction:column;justify-content:center;height:56px;box-sizing:border-box;width:31%!important;margin:2px!important;padding:6px 2px!important;font-size:.9em;line-height:1.3}
-header a::after{font-size:.75em!important}
-header a[href="#all"]::after{content:none!important}
-header a.on{background:#fff;color:#4b2a63}
-</style>
-<script>
-(function(){
-var ids=['home','three','shirt','pant'],t=document.querySelector('header a');
-t.setAttribute('href','#home');
-var h=document.createElement('a');h.href='#all';h.textContent='হোম';t.before(h,' ');
-function show(){var v=location.hash.slice(1);if(ids.concat('info').indexOf(v)<0)v='all';
-ids.concat('info').forEach(function(i){var s=document.getElementById(i);
-s.style.display=(v==i||(v=='all'&&i!='info'&&s.querySelector('.c')))?'block':'none'});
-document.querySelectorAll('header a').forEach(function(a){a.className=a.getAttribute('href')=='#'+v?'on':''});}
-onhashchange=function(){show();scrollTo(0,0)};show();
-})();
-</script>
-<style>
-.q{width:100%;max-width:480px;box-sizing:border-box;padding:10px 14px;margin:0 0 8px;border:0;border-radius:8px;font:inherit;background:#fff;color:#222}
-.nav{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:480px;margin:auto}
-.nav a{order:1;width:calc(25% - 3px)!important;margin:0!important;padding:4px 1px!important;height:54px!important;font-size:.75em!important}
-.nav a[href="#all"],.nav a[href="#info"]{order:2;width:calc(50% - 2px)!important;height:38px!important}
-.none{display:none;text-align:center}
-</style>
-<script>
-(function(){
-var head=document.querySelector('header'),nav=document.createElement('div');nav.className='nav';
-head.querySelectorAll('a').forEach(function(a){nav.appendChild(a)});
-var q=document.createElement('input');q.className='q';q.type='search';q.placeholder='🔍 কী খুঁজছেন? যেমন: প্যান্ট, shirt';q.setAttribute('aria-label','পণ্য খুঁজুন');
-head.append(q,nav);
-var main=document.querySelector('main'),none=document.createElement('p');none.className='none';none.textContent='এই নামে কোনো পণ্য পাওয়া যায়নি।';main.prepend(none);
-var ids=['home','three','shirt','pant'],old=onhashchange;
-var words={home:['tshirt','teeshirt','tshart','tshat','টিশার্ট','গেঞ্জি','genji'],three:['3piece','3pis','3pc','3pich','threepiece','threepis','3পিস','থ্রিপিস'],shirt:['shirt','shart','shat','sart','শার্ট','সার্ট'],pant:['pant','pants','pent','jeans','jins','প্যান্ট','পেন্ট','জিন্স']};
-function norm(s){return s.toLowerCase().replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)}).replace(/[\s\-]/g,'')}
-function reset(){none.style.display='none';document.querySelectorAll('main .c').forEach(function(c){c.style.display=''})}
-function search(){
-var v=norm(q.value);reset();if(!v){old();return}
-var cat=ids.filter(function(i){return words[i].indexOf(v)>-1})[0],hit={};
-if(!cat){document.querySelectorAll(ids.map(function(i){return '#'+i+' .c'}).join()).forEach(function(c){
-var ok=norm(c.textContent).indexOf(v)>-1;c.style.display=ok?'':'none';if(ok)hit[c.closest('section').id]=1});
-if(!Object.keys(hit).length){cat=ids.filter(function(i){return v.length>2&&words[i].some(function(w){return w.indexOf(v)==0})})[0];if(cat)reset()}}
-if(cat)hit[cat]=1;
-ids.concat('info').forEach(function(i){document.getElementById(i).style.display=hit[i]?'block':'none'});
-none.style.display=Object.keys(hit).length?'none':'block'}
-q.addEventListener('input',search);
-nav.addEventListener('click',function(){q.value='';reset();setTimeout(old)});
-})();
- </script>
-<style>
-.nav a[href="#jacket"],.nav a[href="#all"],.nav a[href="#info"]{order:2;width:calc(33.33% - 3px)!important;height:54px!important}
-.nav a[href="#all"],.nav a[href="#info"]{order:3}
-</style>
-<section id="jacket" style="display:none">
-<p><div class="c">
-<div style="display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory">
-<img src="jacket1.jpg" alt="জ্যাকেট" style="flex:0 0 85%;min-width:0;object-fit:cover;scroll-snap-align:start">
-<img src="jacket2.jpg" alt="জ্যাকেট" style="flex:0 0 85%;min-width:0;object-fit:cover;scroll-snap-align:start">
-</div>
-<h2>জ্যাকেট</h2>
-<span style="background:#c62828;color:#fff;font-size:.75em;padding:2px 8px;border-radius:4px">১৮% ছাড়</span>
-<p style="margin:4px 0"><s style="color:#888">৳ ২২৫০</s> <b style="font-size:1.4em;color:#c62828">৳ ১৮৫০</b></p>
-<p style="margin:4px 0">সাইজ: <span style="border:2px solid #4b2a63;border-radius:4px;padding:2px 12px;margin:0 4px">XL</span><span style="border:2px solid #4b2a63;border-radius:4px;padding:2px 12px">XXL</span></p>
-<p>৪টি রং পাওয়া যায়</p>
-<a class="b" data-n="জ্যাকেট (১৮৫০ টাকা), সাইজ XL/XXL, রং: ____">অর্ডার করুন</a>
-</div></p>
-</section>
-<script>
-(function(){
-var s=document.getElementById('jacket'),main=document.querySelector('main'),nav=document.querySelector('.nav'),q=document.querySelector('.q');
-main.appendChild(s);
-var link=document.createElement('a');link.href='#jacket';link.textContent='জ্যাকেট';nav.appendChild(link);
-s.querySelectorAll('.b').forEach(function(a){a.href='https://wa.me/8801408192385?text='+encodeURIComponent('আমি '+a.dataset.n+' অর্ডার করতে চাই।\nনাম:\nঠিকানা:\nসাইজ:')});
-var others=['home','three','shirt','pant','info'];
-function hideOthers(){others.forEach(function(i){document.getElementById(i).style.display='none'})}
-function fix(){
-var v=q.value.toLowerCase().replace(/[\s\-]/g,'');
-if(!v){
-var h=location.hash.slice(1),all=others.indexOf(h)<0&&h!='jacket';
-if(h=='jacket'){hideOthers();document.querySelectorAll('header a').forEach(function(a){a.className=a==link?'on':''})}
-else link.className='';
-s.style.display=h=='jacket'||(all&&s.querySelector('.c'))?'block':'none';return}
-var none=document.querySelector('.none');
-if(['jacket','jaket','jacet','জ্যাকেট','জেকেট'].indexOf(v)>-1){hideOthers();s.querySelectorAll('.c').forEach(function(c){c.style.display=''});s.style.display='block';none.style.display='none';return}
-var found=false;s.querySelectorAll('.c').forEach(function(c){var ok=c.textContent.toLowerCase().replace(/[\s\-]/g,'').indexOf(v)>-1;c.style.display=ok?'':'none';if(ok)found=true});
-s.style.display=found?'block':'none';if(found)none.style.display='none'}
-addEventListener('hashchange',fix);
-q.addEventListener('input',fix);
-nav.addEventListener('click',function(){setTimeout(fix)});
-fix();
-})();
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),norm=s=>s.toLowerCase().replace(/[\s-]/g,'');
+let D,tab='all';
+function draw(){
+ const s=D.shop,v=norm($('#q').value);
+ $('nav').innerHTML=[['all','হোম'],...D.categories.map(c=>[c.name,c.name]),['info','ডেলিভারি ও ঠিকানা']].map(([k,n])=>`<button data-k="${esc(k)}" class="${k==tab?'on':''}">${esc(n)}</button>`).join('');
+ if(tab=='info'&&!v){$('main').innerHTML=`<div class="c"><h2>ডেলিভারি চার্জ</h2><p>কুষ্টিয়ায় ৳${esc(s.inside)}<br>কুষ্টিয়ার বাইরে ৳${esc(s.outside)}</p><h2>ঠিকানা</h2><p>${esc(s.address)}</p><h2>হোয়াটসঅ্যাপ</h2><p>${esc(s.phone)}</p></div>`;return}
+ const wa='https://wa.me/88'+s.phone.replace(/\D/g,'').replace(/^88/,'');
+ const list=D.products.filter(p=>{const c=D.categories.find(c=>c.name==p.cat);return v?norm([p.name,p.cat,p.colors,p.note,c?.words].join(' ')).includes(v):tab=='all'||p.cat==tab});
+ $('main').innerHTML=list.map(p=>`<div class="c"><div class="g">${p.images.map(i=>`<img loading="lazy" src="${esc(i)}" alt="${esc(p.name)}">`).join('')}</div><h2>${esc(p.name)}</h2><p>${p.old>p.price?`<s>৳ ${esc(p.old)}</s> <b style="color:#c62828">৳ ${esc(p.price)} (${Math.round((1-p.price/p.old)*100)}% ছাড়)</b>`:`<b>৳ ${esc(p.price)}</b>`}</p>${p.sizes?`<p>সাইজ: ${esc(p.sizes)}</p>`:''}${p.colors?`<p>রং: ${esc(p.colors)}</p>`:''}${p.note?`<p>${esc(p.note)}</p>`:''}${p.stock?`<a class="b" href="${wa}?text=${encodeURIComponent(`আমি ${p.name} (${p.price} টাকা) অর্ডার করতে চাই।\nনাম:\nঠিকানা:\nসাইজ:\nরং:`)}">অর্ডার করুন</a>`:'<p><b>স্টক শেষ</b></p>'}</div>`).join('')||`<p>${v?'এই নামে কোনো পণ্য পাওয়া যায়নি।':'এই বিভাগে এখনো পণ্য যোগ করা হয়নি।'}</p>`;
+}
+$('nav').onclick=e=>{if(e.target.dataset.k){tab=e.target.dataset.k;$('#q').value='';draw()}};
+$('#q').oninput=draw;
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{D=d;$('h1').textContent=d.shop.name;$('#addr').textContent=d.shop.address;draw()}).catch(()=>$('main').textContent='পণ্য লোড হয়নি। আবার চেষ্টা করুন।');
 </script>
