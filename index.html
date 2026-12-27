@@ -12,5 +12,19 @@
 </div>
 <h2>sweep shirt </h2><p>৳ ৬৫০<br>রং: বাদামি, সবুজ, মেরুন (পাশে টেনে দেখুন)</p>
 <a class="b" data-n="সুইপ শার্ট (৬৫০ টাকা), রং: ____">অর্ডার করুন</a>
-</div></section></main>
+</div></section>
+<section id="three">
+<p>এই বিভাগে এখনো পণ্য যোগ করা হয়নি।</p>
+</section>
+<section id="shirt">
+<p>এই বিভাগে এখনো পণ্য যোগ করা হয়নি।</p>
+</section>
+<section id="pant">
+<p>এই বিভাগে এখনো পণ্য যোগ করা হয়নি।</p>
+</section>
+<script>
+function tab(){var a=['home','three','shirt','pant','info'],h=location.hash.slice(1);if(a.indexOf(h)<0)h='home';a.forEach(function(i){document.getElementById(i).style.display=i==h?'block':'none'})}
+onhashchange=tab;tab();
+</script>
+</main>
 <script>document.querySelectorAll('.b').forEach(function(a){a.href='https://wa.me/8801408192385?text='+encodeURIComponent('আমি '+a.dataset.n+' অর্ডার করতে চাই।\nনাম:\nঠিকানা:\nসাইজ:')})</script>
