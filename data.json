@@ -30,20 +30,6 @@
  ],
  "products": [
   {
-   "id": 1798389152718,
-   "name": "Good boy",
-   "cat": "টি-শার্ট",
-   "price": 1169,
-   "old": 685,
-   "sizes": "M",
-   "colors": "5 ta ",
-   "note": "",
-   "stock": true,
-   "images": [
-    "images/1798389149619-886374.jpg"
-   ]
-  },
-  {
    "id": 1,
    "name": "Sweep Shirt",
    "cat": "টি-শার্ট",
