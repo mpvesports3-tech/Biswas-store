@@ -63,3 +63,28 @@ nav.addEventListener('scroll',dots);addEventListener('resize',dots);
 new MutationObserver(dots).observe(nav,{childList:true});
 })();
 </script>
+<!-- প্রোফাইল ছবি -->
+<style>#mph{display:block;text-align:center;margin:8px 0;cursor:pointer}#mph img,#mph .ph{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#eee;display:flex;align-items:center;justify-content:center;margin:auto;font-size:36px}#pf span img{width:100%;height:100%;border-radius:50%;object-fit:cover}</style>
+<script>
+(function(){
+const main=document.querySelector('main'),icon=document.querySelector('#pf span'),def=icon.innerHTML;
+const get=()=>{try{return localStorage.getItem('bs_photo')||''}catch(e){return ''}};
+function show(p=get()){
+icon.innerHTML=p?`<img src="${p}" alt="">`:def;
+const box=document.querySelector('#mphv');if(box)box.innerHTML=p?`<img src="${p}" alt="আমার ছবি">`:'<div class="ph">📷</div>';
+}
+function add(){
+const btn=document.querySelector('#mesave');if(!btn||document.querySelector('#mph'))return;
+btn.insertAdjacentHTML('beforebegin','<label id="mph"><span id="mphv"></span>ছবি বাছাই করুন<input type="file" accept="image/*" hidden></label>');
+document.querySelector('#mph input').onchange=e=>{
+const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);
+im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=240;
+c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,240,240);URL.revokeObjectURL(u);
+const p=c.toDataURL('image/jpeg',.85);try{localStorage.setItem('bs_photo',p)}catch(x){}show(p)};
+im.src=u;
+};
+show();
+}
+new MutationObserver(add).observe(main,{childList:true});show();
+})();
+</script>
