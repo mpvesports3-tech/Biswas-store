@@ -88,3 +88,7 @@ show();
 new MutationObserver(add).observe(main,{childList:true});show();
 })();
 </script>
+<!-- অ্যাপ -->
+<script>
+[['link',{rel:'manifest',href:'manifest.json'}],['link',{rel:'apple-touch-icon',href:'icon-192.png'}],['meta',{name:'theme-color',content:'#4b2a63'}]].forEach(([t,a])=>document.head.appendChild(Object.assign(document.createElement(t),a)));
+</script>
