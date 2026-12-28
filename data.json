@@ -34,6 +34,22 @@
  ],
  "products": [
   {
+   "id": 1798462527598,
+   "name": "টুইন জ্যাকেট",
+   "cat": "জ্যাকেট",
+   "price": 1750,
+   "old": 2180,
+   "sizes": "XL, XXL,3XL",
+   "colors": "দুইটা কালার available ✅",
+   "note": "🔹100% quality full product \n🔸Cash On Home Delivery\n⏩Available ✅",
+   "stock": true,
+   "images": [
+    "images/1798462519116-293534.jpg",
+    "images/1798462522571-739149.jpg",
+    "images/1798462525143-249998.jpg"
+   ]
+  },
+  {
    "id": 1798452941595,
    "name": "প্রিন্টের শার্ট",
    "cat": "শার্ট",
