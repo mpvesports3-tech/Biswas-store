@@ -34,6 +34,23 @@
  ],
  "products": [
   {
+   "id": 1798452941595,
+   "name": "প্রিন্টের শার্ট",
+   "cat": "শার্ট",
+   "price": 700,
+   "old": 950,
+   "sizes": "M , L , XL ✅",
+   "colors": "",
+   "note": "🔹 60% cotton\n🔸 40% spendex \n             Available ✅",
+   "stock": true,
+   "images": [
+    "images/1798452928614-878436.jpg",
+    "images/1798452932450-461384.jpg",
+    "images/1798452935780-386848.jpg",
+    "images/1798452939103-735136.jpg"
+   ]
+  },
+  {
    "id": 1798447747422,
    "name": "গঙ্গা থ্রি-পিস",
    "cat": "থ্রি-পিস",
