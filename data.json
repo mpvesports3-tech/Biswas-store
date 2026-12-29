@@ -34,6 +34,26 @@
  ],
  "products": [
   {
+   "id": 1798557167985,
+   "name": "Original Easy POLO শার্ট",
+   "cat": "POLO শার্ট",
+   "price": 1035,
+   "old": 1150,
+   "sizes": "XL,XXL",
+   "colors": "",
+   "note": "🔹অরজিনাল Easy ফ্যাশন এর পণ্য \n🌐10% discount \n🔴 AVAILABLE ✅\n",
+   "stock": true,
+   "images": [
+    "images/1798557146935-311247.jpg",
+    "images/1798557149918-51063.jpg",
+    "images/1798557152855-138338.jpg",
+    "images/1798557155098-652530.jpg",
+    "images/1798557158663-426138.jpg",
+    "images/1798557161869-220238.jpg",
+    "images/1798557165003-550585.jpg"
+   ]
+  },
+  {
    "id": 1798534630633,
    "name": "জমজম প্রিন্টের থ্রি পিস",
    "cat": "থ্রি-পিস",
